@@ -13,7 +13,7 @@ scripts:
       cd $MADEK_MAIL_DIR
       mkdir -p tmp
       unset PGPORT; unset PGUSER
-      PGPORT=${PG15PORT} PGUSER=${PG15USER} \
+      PGPORT=${PG18PORT} PGUSER=${PG18USER} \
         ./bin/java -jar madek-mail.jar --db-name ${DATABASE} --pid-file tmp/service.pid run "$@"
 
   mail-server-is-running:

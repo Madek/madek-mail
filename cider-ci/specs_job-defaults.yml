@@ -32,7 +32,7 @@ context:
         max: 3999
 
     environment_variables:
-      PGVERSION: "15"
+      PGVERSION: "18"
       DATABASE: "madek_mail_{{CIDER_CI_TRIAL_ID}}"
       DATALAYER_DIR: "{{MADEK_MAIL_DIR}}/datalayer"
       MADEK_MAIL_DIR: "{{CIDER_CI_WORKING_DIR}}"
