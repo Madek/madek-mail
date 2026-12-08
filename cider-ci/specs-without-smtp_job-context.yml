@@ -7,9 +7,8 @@ tasks:
           #!/usr/bin/env bash
           set -euo pipefail
           export MADEK_MAIL_SMTP_DOMAIN="example.com"
-          unset PGPORT; unset PGUSER
-          PGPORT=${PG18PORT} PGUSER=${PG18USER} \
-            ./bin/rspec ./spec/smtp_server_unreachable_spec.rb
+          source $DATALAYER_DIR/cider-ci/bin/pg_env_set
+          ./bin/rspec ./spec/smtp_server_unreachable_spec.rb
         start_when:
           gems are bundled:
             script_key: mail-ruby-bundle

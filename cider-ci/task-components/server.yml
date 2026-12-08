@@ -12,9 +12,8 @@ scripts:
       set -euo pipefail
       cd $MADEK_MAIL_DIR
       mkdir -p tmp
-      unset PGPORT; unset PGUSER
-      PGPORT=${PG18PORT} PGUSER=${PG18USER} \
-        ./bin/java -jar madek-mail.jar --db-name ${DATABASE} --pid-file tmp/service.pid run "$@"
+      source $DATALAYER_DIR/cider-ci/bin/pg_env_set
+      ./bin/java -jar madek-mail.jar --db-name ${DATABASE} --pid-file tmp/service.pid run "$@"
 
   mail-server-is-running:
     start_when:
