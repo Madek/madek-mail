@@ -21,9 +21,7 @@ Restart=always
 RestartSec=5
 
 Environment=TMPDIR={{madek_tmp_dir}}
-Environment=PGUSER={{database.user}}
-Environment=PGPASSWORD={{database.password}}
-Environment=PGPORT={{ database.port }}
+EnvironmentFile=/etc/madek/pg.env
 ExecStart=/usr/bin/env java "-Xmx{{ madek_mail_xmx }}m" \
   -jar madek-mail.jar run
 
